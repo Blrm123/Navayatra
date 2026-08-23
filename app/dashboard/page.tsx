@@ -36,10 +36,10 @@ export default function DashboardPage() {
                                 <CardTitle className="truncate text-foreground">{route.customName}</CardTitle>
                                 <CardDescription className="flex flex-col gap-2 mt-2">
                                     <span className="flex items-center gap-2 text-sm">
-                                        <MapPin className="h-4 w-4 text-green-600" /> {route.source}
+                                        <MapPin className="h-4 w-4" style={{ color: 'var(--location-start)' }} /> {route.source}
                                     </span>
                                     <span className="flex items-center gap-2 text-sm">
-                                        <MapPin className="h-4 w-4 text-red-600" /> {route.destination}
+                                        <MapPin className="h-4 w-4" style={{ color: 'var(--location-end)' }} /> {route.destination}
                                     </span>
                                 </CardDescription>
                             </CardHeader>

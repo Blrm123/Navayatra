@@ -162,6 +162,13 @@ export default function SearchPanel({ routeState }: SearchPanelProps) {
                                 setActiveInput('source');
                                 setInputValue(source?.label || '');
                             }}
+                            style={{
+                                backgroundColor: 'var(--card)',
+                                color: '#ffffff',
+                                borderColor: 'var(--location-start)',
+                                borderWidth: '2px'
+                            }}
+                            className="!text-white placeholder:!text-muted-foreground"
                         />
                         <button
                             onClick={handleUseCurrentLocation}
@@ -186,6 +193,13 @@ export default function SearchPanel({ routeState }: SearchPanelProps) {
                                 setActiveInput('destination');
                                 setInputValue(destination?.label || '');
                             }}
+                            style={{
+                                backgroundColor: 'var(--card)',
+                                color: '#ffffff',
+                                borderColor: 'var(--location-end)',
+                                borderWidth: '2px'
+                            }}
+                            className="!text-white placeholder:!text-muted-foreground"
                         />
                     </div>
 
@@ -271,7 +285,8 @@ export default function SearchPanel({ routeState }: SearchPanelProps) {
                                 )}
                                 style={selectedRouteIndex === idx ? {
                                     borderColor: 'var(--route-selected)',
-                                    backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                                    backgroundColor: 'var(--primary)',
+                                    opacity: 0.08,
                                     boxShadow: '0 0 0 1px var(--route-selected)'
                                 } : {
                                     borderColor: 'var(--border)',

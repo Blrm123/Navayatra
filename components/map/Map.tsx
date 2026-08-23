@@ -64,7 +64,7 @@ export default function Map({ source, destination, routes = [], selectedRouteInd
                     if (mapRef.current) {
                         L.circleMarker([latitude, longitude], {
                             radius: 8,
-                            fillColor: "rgb(59, 130, 246)",
+                            fillColor: "var(--location-current)",
                             color: "#fff",
                             weight: 1,
                             opacity: 1,
@@ -113,7 +113,7 @@ export default function Map({ source, destination, routes = [], selectedRouteInd
             routes.forEach((route, idx) => {
                 if (idx !== selectedRouteIndex) {
                     L.polyline(route.coordinates, {
-                        color: '#cbd5e1',
+                        color: 'var(--route-alternative)',
                         weight: 5,
                         opacity: 0.5,
                         dashArray: '10, 10' // Dashed for alternatives
@@ -125,7 +125,7 @@ export default function Map({ source, destination, routes = [], selectedRouteInd
             const selectedRoute = routes[selectedRouteIndex];
             if (selectedRoute) {
                 const polyline = L.polyline(selectedRoute.coordinates, {
-                    color: '#2563eb',
+                    color: 'var(--route-selected)',
                     weight: 6,
                     opacity: 0.9
                 }).addTo(routeLayerRef.current);

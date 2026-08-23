@@ -82,7 +82,7 @@ export default function RegisterPage() {
                             minLength={6}
                         />
                     </div>
-                    {error && <p className="text-sm text-red-500">{error}</p>}
+                    {error && <p className="text-sm" style={{ color: 'var(--destructive)' }}>{error}</p>}
                     <Button type="submit" className="w-full" disabled={loading}>
                         {loading ? 'Creating account...' : 'Sign Up'}
                     </Button>
