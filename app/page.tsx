@@ -20,7 +20,7 @@ export default function Home() {
 
   return (
     <main className="relative w-full h-screen overflow-hidden flex flex-col">
-      <header className="absolute top-4 right-4 z-[1000] flex gap-2">
+      <header className="absolute top-3 right-3 z-[1000] flex max-w-[calc(100%-1.5rem)] flex-wrap justify-end gap-2 rounded-lg bg-white/85 p-2 shadow-lg backdrop-blur-sm dark:bg-slate-900/85 sm:top-4 sm:right-4">
         {session ? (
           <>
             <Link href="/dashboard">
