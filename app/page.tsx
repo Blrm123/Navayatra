@@ -48,6 +48,26 @@ export default function Home() {
         )}
       </header>
 
+      <div className="absolute left-4 top-20 z-[900] w-[min(22rem,calc(100%-2rem))] rounded-2xl border border-white/20 bg-slate-950/55 p-4 text-white shadow-2xl backdrop-blur-md sm:left-6 sm:top-24">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-sky-300">Route Planner</p>
+        <h1 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl">Plan smarter trips in seconds</h1>
+        <p className="mt-2 text-sm text-slate-200">
+          Compare drive, walk, and bike routes with quick location search and live map guidance.
+        </p>
+        {!session && (
+          <div className="mt-4 flex gap-2">
+            <Link href="/login" className="flex-1">
+              <Button className="w-full">Get Started</Button>
+            </Link>
+            <Link href="/register" className="flex-1">
+              <Button variant="outline" className="w-full border-white/30 bg-white/5 text-white hover:bg-white/10">
+                Join Now
+              </Button>
+            </Link>
+          </div>
+        )}
+      </div>
+
       <div className="absolute inset-0 z-0">
         <Map
           source={routeState.source?.coordinates}
