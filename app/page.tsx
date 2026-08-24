@@ -33,11 +33,18 @@ export default function Home() {
             </Button>
           </>
         ) : (
-          <Link href="/login">
-            <Button className="shadow-md">
-              <User className="mr-2 h-4 w-4" /> Login
-            </Button>
-          </Link>
+          <>
+            <Link href="/login">
+              <Button className="shadow-md">
+                <User className="mr-2 h-4 w-4" /> Login
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button variant="outline" className="shadow-md">
+                Create Account
+              </Button>
+            </Link>
+          </>
         )}
       </header>
 
