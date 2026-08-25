@@ -6,7 +6,8 @@ import { useRoute } from '@/hooks/useRoute';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
-import { User, LogOut, LayoutDashboard } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { User, LogOut, LayoutDashboard, Moon, Sun } from 'lucide-react';
 
 // Dynamic import for Map to disable SSR
 const Map = dynamic(() => import('@/components/map/Map'), {
@@ -17,10 +18,37 @@ const Map = dynamic(() => import('@/components/map/Map'), {
 export default function Home() {
   const routeState = useRoute();
   const { data: session } = useSession();
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === 'undefined') return false;
+
+    const savedTheme = window.localStorage.getItem('navgo-theme');
+    return savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+    window.localStorage.setItem('navgo-theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
+  const toggleTheme = () => {
+    const nextIsDark = !isDark;
+    setIsDark(nextIsDark);
+    document.documentElement.classList.toggle('dark', nextIsDark);
+    window.localStorage.setItem('navgo-theme', nextIsDark ? 'dark' : 'light');
+  };
 
   return (
     <main className="relative w-full h-screen overflow-hidden flex flex-col">
       <header className="absolute top-3 right-3 z-[1000] flex max-w-[calc(100%-1.5rem)] flex-wrap justify-end gap-2 rounded-lg bg-white/85 p-2 shadow-lg backdrop-blur-sm dark:bg-slate-900/85 sm:top-4 sm:right-4">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleTheme}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </Button>
         {session ? (
           <>
             <Link href="/dashboard">
@@ -48,7 +76,7 @@ export default function Home() {
         )}
       </header>
 
-      <div className="absolute left-4 top-20 z-[900] w-[min(22rem,calc(100%-2rem))] rounded-2xl border border-white/20 bg-slate-950/55 p-4 text-white shadow-2xl backdrop-blur-md sm:left-6 sm:top-24">
+      <div className="absolute bottom-4 left-4 z-[900] w-[min(22rem,calc(100%-2rem))] rounded-2xl border border-white/20 bg-slate-950/55 p-4 text-white shadow-2xl backdrop-blur-md sm:bottom-auto sm:left-6 sm:top-24">
         <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-sky-300">Route Planner</p>
         <h1 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl">Plan smarter trips in seconds</h1>
         <p className="mt-2 text-sm text-slate-200">
