@@ -34,7 +34,7 @@ export default function LoginPage() {
                 router.push('/');
                 router.refresh();
             }
-        } catch (err) {
+        } catch {
             setError('Something went wrong');
         } finally {
             setLoading(false);
@@ -97,7 +97,7 @@ export default function LoginPage() {
             </CardContent>
             <CardFooter className="justify-center">
                 <p className="text-sm text-muted-foreground">
-                    Don't have an account?{' '}
+                    Don&apos;t have an account?{' '}
                     <Link href="/register" className="text-primary hover:underline font-medium">
                         Register
                     </Link>

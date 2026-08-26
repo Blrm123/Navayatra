@@ -34,10 +34,8 @@ export default function Map({ source, destination, routes = [], selectedRouteInd
     const mapRef = useRef<L.Map | null>(null);
     const routeLayerRef = useRef<L.LayerGroup | null>(null); // Use LayerGroup for multiple lines
     const markersRef = useRef<L.Marker[]>([]);
-    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        setMounted(true);
         // Initialize map
         if (!mapContainerRef.current) return;
         if (mapRef.current) return;

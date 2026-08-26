@@ -5,8 +5,16 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { MapPin, Calendar, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+type SavedRoute = {
+    _id: string;
+    customName: string;
+    source: string;
+    destination: string;
+    createdAt: string;
+};
+
 export default function DashboardPage() {
-    const [routes, setRoutes] = useState<any[]>([]);
+    const [routes, setRoutes] = useState<SavedRoute[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
