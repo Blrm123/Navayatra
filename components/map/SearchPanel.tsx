@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Navigation, MapPin, Clock, RotateCcw, Car, Footprints, Bike, Locate } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { cn } from '@/lib/utils';
+import RouteInsights from '@/components/map/RouteInsights';
 
 interface SearchPanelProps {
     routeState: ReturnType<typeof useRoute>;
@@ -305,6 +306,8 @@ export default function SearchPanel({ routeState }: SearchPanelProps) {
                                 </div>
                             </div>
                         ))}
+
+                        <RouteInsights routes={routes} selectedRouteIndex={selectedRouteIndex} />
 
                         {session && (
                             <Button variant="secondary" className="w-full text-xs mt-2" onClick={handleSaveRoute}>
