@@ -16,6 +16,29 @@ type SavedRoute = {
 export default function DashboardPage() {
     const [routes, setRoutes] = useState<SavedRoute[]>([]);
     const [loading, setLoading] = useState(true);
+    const [deletingRouteId, setDeletingRouteId] = useState<string | null>(null);
+
+    const handleDeleteRoute = async (route: SavedRoute) => {
+        if (!window.confirm(`Delete "${route.customName}"?`)) return;
+
+        setDeletingRouteId(route._id);
+        try {
+            const response = await fetch(`/api/routes?id=${encodeURIComponent(route._id)}`, {
+                method: 'DELETE',
+            });
+
+            if (!response.ok) {
+                throw new Error('Failed to delete route');
+            }
+
+            setRoutes((currentRoutes) => currentRoutes.filter((currentRoute) => currentRoute._id !== route._id));
+        } catch (error) {
+            console.error(error);
+            window.alert('Unable to delete this route. Please try again.');
+        } finally {
+            setDeletingRouteId(null);
+        }
+    };
 
     useEffect(() => {
         fetch('/api/routes')
@@ -57,7 +80,15 @@ export default function DashboardPage() {
                                         <Calendar className="h-4 w-4" />
                                         {new Date(route.createdAt).toLocaleDateString()}
                                     </div>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10">
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                        onClick={() => handleDeleteRoute(route)}
+                                        disabled={deletingRouteId === route._id}
+                                        aria-label={`Delete ${route.customName}`}
+                                        title="Delete saved route"
+                                    >
                                         <Trash2 className="h-4 w-4" />
                                     </Button>
                                 </div>

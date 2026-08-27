@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getDirections, searchPlace, TomTomGeocodeResponse, TomTomRouteResponse } from '@/lib/api/tomtom';
+import { getDirections, searchPlace, TomTomGeocodeResponse } from '@/lib/api/tomtom';
 
 export interface LocationState {
     label: string;
@@ -70,6 +70,14 @@ export function useRoute() {
         setDestination(null);
     };
 
+    const swapLocations = () => {
+        setSource(destination);
+        setDestination(source);
+        setRoutes([]);
+        setSelectedRouteIndex(0);
+        setError('');
+    };
+
     return {
         source,
         setSource,
@@ -85,6 +93,7 @@ export function useRoute() {
         setSuggestions,
         calculateRoute,
         resetRoute,
+        swapLocations,
         mode,
         setMode
     };

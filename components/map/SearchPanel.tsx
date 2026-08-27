@@ -5,7 +5,7 @@ import { useRoute, LocationState } from '@/hooks/useRoute';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Navigation, MapPin, Clock, RotateCcw, Car, Footprints, Bike, Locate } from 'lucide-react';
+import { Navigation, MapPin, Clock, RotateCcw, Car, Footprints, Bike, Locate, ArrowUpDown } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { cn } from '@/lib/utils';
 import RouteInsights from '@/components/map/RouteInsights';
@@ -30,6 +30,7 @@ export default function SearchPanel({ routeState }: SearchPanelProps) {
         setSuggestions,
         calculateRoute,
         resetRoute,
+        swapLocations,
         mode,
         setMode
     } = routeState;
@@ -202,6 +203,20 @@ export default function SearchPanel({ routeState }: SearchPanelProps) {
                             }}
                             className="!text-white placeholder:!text-muted-foreground"
                         />
+                    </div>
+
+                    <div className="flex justify-center">
+                        <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-8 w-8 rounded-full"
+                            onClick={swapLocations}
+                            disabled={!source || !destination}
+                            aria-label="Swap start and destination"
+                            title="Swap start and destination"
+                        >
+                            <ArrowUpDown className="h-4 w-4" />
+                        </Button>
                     </div>
 
                     {/* Suggestions Dropdown */}
