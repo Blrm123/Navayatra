@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
 import { useEffect, useState } from 'react';
-import { User, LogOut, LayoutDashboard, Moon, Sun } from 'lucide-react';
+import { User, LogOut, LayoutDashboard, Moon, Sun, Navigation } from 'lucide-react';
 
 // Dynamic import for Map to disable SSR
 const Map = dynamic(() => import('@/components/map/Map'), {
@@ -18,17 +18,21 @@ const Map = dynamic(() => import('@/components/map/Map'), {
 export default function Home() {
   const routeState = useRoute();
   const { data: session } = useSession();
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === 'undefined') return false;
-
-    const savedTheme = window.localStorage.getItem('navgo-theme');
-    return savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
-    window.localStorage.setItem('navgo-theme', isDark ? 'dark' : 'light');
-  }, [isDark]);
+    const savedTheme = window.localStorage.getItem('navgo-theme');
+    const nextIsDark = savedTheme
+      ? savedTheme === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    const frame = window.requestAnimationFrame(() => {
+      setIsDark(nextIsDark);
+      document.documentElement.classList.toggle('dark', nextIsDark);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const toggleTheme = () => {
     const nextIsDark = !isDark;
@@ -82,6 +86,10 @@ export default function Home() {
         <p className="mt-2 text-sm text-slate-200">
           Compare drive, walk, and bike routes with quick location search and live map guidance.
         </p>
+        <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-1.5 text-xs font-medium text-sky-100">
+          <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+          Live route search
+        </div>
         {!session && (
           <div className="mt-4 flex gap-2">
             <Link href="/login" className="flex-1">
